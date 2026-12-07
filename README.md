@@ -30,25 +30,33 @@ version differences) and a rule that makes Claude read the official help page of
 - Optional: Python 3 (standard library only) for `scripts/helpdoc.py`
 - Internet access only for `helpdoc.py` (it reads the public API help pages)
 
-## Install
+## Install (2 minutes)
 
-Clone this repository into a folder named `solidworks-api-automation` in one of:
-
-- `~/.claude/skills/solidworks-api-automation/` - for all your projects
-- `<your project>/.claude/skills/solidworks-api-automation/` - for one project
+**1. Copy the skill.** Paste this into PowerShell (no git needed):
 
 ```powershell
-git clone https://github.com/milomirtopic/claude-skill-for-solidworks.git "$HOME\.claude\skills\solidworks-api-automation"
+$d="$HOME\.claude\skills"; $z="$env:TEMP\sw-skill.zip"; $x="$env:TEMP\sw-skill"; New-Item -ItemType Directory -Force $d | Out-Null; Invoke-WebRequest https://github.com/milomirtopic/claude-skill-for-solidworks/archive/refs/heads/main.zip -OutFile $z -UseBasicParsing; Expand-Archive $z $x -Force; Move-Item "$x\claude-skill-for-solidworks-main" "$d\solidworks-api-automation"
 ```
 
-Or download the ZIP from GitHub and unpack its contents into that folder (`SKILL.md` must sit directly inside it).
+It puts the skill into `%USERPROFILE%\.claude\skills\solidworks-api-automation`. With git you can clone instead:
+`git clone https://github.com/milomirtopic/claude-skill-for-solidworks.git "$HOME\.claude\skills\solidworks-api-automation"`
 
-Claude Code picks it up automatically; it is used when you talk about SOLIDWORKS parts, features, exports and the like.
+**2. Restart Claude Code** so it finds the new skill.
 
-## Quick test
+**3. Start SOLIDWORKS** by hand and wait until it is idle. Then tell Claude:
+
+> Set up the SolidWorks skill: build it and run the selftest.
+
+Claude compiles the helper (nothing is installed, no admin rights needed) and runs a read-only check. After that
+just ask for parts, e.g. "Build a 60 x 40 mm mounting plate with four M4 holes and export it as STEP".
+
+To update later, delete the folder and run step 1 again. To install for one project only, use
+`<your project>\.claude\skills\solidworks-api-automation` instead.
+
+## Quick test by hand (optional)
 
 ```powershell
-cd <path to>\solidworks-api-automation
+cd "$HOME\.claude\skills\solidworks-api-automation"
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1
 # start SOLIDWORKS by hand and wait until it is idle, then:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run.ps1 selftest
