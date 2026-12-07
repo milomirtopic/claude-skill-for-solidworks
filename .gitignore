@@ -1,0 +1,9 @@
+# build output and local work
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.log
+_test/
+_buildcheck/
